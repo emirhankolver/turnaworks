@@ -7,6 +7,7 @@ TurnaWorks is a software company specialized in developing modern mobile applica
 - Home: https://turnaworks.com/
 - About: https://turnaworks.com/#about
 - Services: https://turnaworks.com/#services
+- Jobs: https://turnaworks.com/jobs/
 - Contact: https://turnaworks.com/#contact
 
 ## Services
@@ -18,6 +19,7 @@ TurnaWorks is a software company specialized in developing modern mobile applica
 
 ## Contact
 
+- Legal name: TurnaWorks Yazılım Limited Şirketi
 - Email: support@turnaworks.com
 - Location: Bursa, Turkey
 - LinkedIn: https://www.linkedin.com/in/emirhankolver/
