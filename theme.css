@@ -1,0 +1,24 @@
+/* Theme palette. Tailwind's "white" and "black" are mapped to --fg and --bg in each page's tailwind.config. */
+:root {
+    color-scheme: dark;
+    --fg: 255 255 255;
+    --bg: 0 0 0;
+    --accent: 52 211 153;
+    --text-boost: 0;
+    --scroll-thumb: #222;
+    --scroll-thumb-hover: #444;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --fg: 10 10 10;
+    --bg: 255 255 255;
+    --accent: 4 120 87;
+    /* Faint text needs more opacity to stay readable on a light background */
+    --text-boost: 0.2;
+    --scroll-thumb: #ccc;
+    --scroll-thumb-hover: #999;
+}
+
+:root[data-theme="dark"] .theme-icon-light,
+:root[data-theme="light"] .theme-icon-dark { display: none; }
