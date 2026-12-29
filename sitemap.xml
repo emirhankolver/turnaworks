@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>https://turnaworks.com/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://turnaworks.com/"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://turnaworks.com/tr-TR/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://turnaworks.com/"/>
+    </url>
+    <url>
+        <loc>https://turnaworks.com/tr-TR/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://turnaworks.com/"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://turnaworks.com/tr-TR/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://turnaworks.com/"/>
+    </url>
+    <url>
+        <loc>https://turnaworks.com/jobs/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://turnaworks.com/jobs/"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://turnaworks.com/tr-TR/jobs/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://turnaworks.com/jobs/"/>
+    </url>
+    <url>
+        <loc>https://turnaworks.com/tr-TR/jobs/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://turnaworks.com/jobs/"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://turnaworks.com/tr-TR/jobs/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://turnaworks.com/jobs/"/>
+    </url>
+</urlset>
