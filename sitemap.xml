@@ -25,4 +25,64 @@
         <xhtml:link rel="alternate" hreflang="tr" href="https://turnaworks.com/tr-TR/jobs/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://turnaworks.com/jobs/"/>
     </url>
+    <url>
+        <loc>https://turnaworks.com/services/mobile-applications/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://turnaworks.com/services/mobile-applications/"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://turnaworks.com/tr-TR/hizmetler/mobil-uygulama/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://turnaworks.com/services/mobile-applications/"/>
+    </url>
+    <url>
+        <loc>https://turnaworks.com/tr-TR/hizmetler/mobil-uygulama/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://turnaworks.com/services/mobile-applications/"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://turnaworks.com/tr-TR/hizmetler/mobil-uygulama/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://turnaworks.com/services/mobile-applications/"/>
+    </url>
+    <url>
+        <loc>https://turnaworks.com/services/web-platforms/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://turnaworks.com/services/web-platforms/"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://turnaworks.com/tr-TR/hizmetler/web-platformu/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://turnaworks.com/services/web-platforms/"/>
+    </url>
+    <url>
+        <loc>https://turnaworks.com/tr-TR/hizmetler/web-platformu/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://turnaworks.com/services/web-platforms/"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://turnaworks.com/tr-TR/hizmetler/web-platformu/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://turnaworks.com/services/web-platforms/"/>
+    </url>
+    <url>
+        <loc>https://turnaworks.com/services/ui-ux-design/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://turnaworks.com/services/ui-ux-design/"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://turnaworks.com/tr-TR/hizmetler/ui-ux-tasarimi/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://turnaworks.com/services/ui-ux-design/"/>
+    </url>
+    <url>
+        <loc>https://turnaworks.com/tr-TR/hizmetler/ui-ux-tasarimi/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://turnaworks.com/services/ui-ux-design/"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://turnaworks.com/tr-TR/hizmetler/ui-ux-tasarimi/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://turnaworks.com/services/ui-ux-design/"/>
+    </url>
+    <url>
+        <loc>https://turnaworks.com/services/cloud-devops/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://turnaworks.com/services/cloud-devops/"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://turnaworks.com/tr-TR/hizmetler/cloud-devops/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://turnaworks.com/services/cloud-devops/"/>
+    </url>
+    <url>
+        <loc>https://turnaworks.com/tr-TR/hizmetler/cloud-devops/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://turnaworks.com/services/cloud-devops/"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://turnaworks.com/tr-TR/hizmetler/cloud-devops/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://turnaworks.com/services/cloud-devops/"/>
+    </url>
+    <url>
+        <loc>https://turnaworks.com/services/maintenance-support/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://turnaworks.com/services/maintenance-support/"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://turnaworks.com/tr-TR/hizmetler/bakim-destek/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://turnaworks.com/services/maintenance-support/"/>
+    </url>
+    <url>
+        <loc>https://turnaworks.com/tr-TR/hizmetler/bakim-destek/</loc>
+        <xhtml:link rel="alternate" hreflang="en" href="https://turnaworks.com/services/maintenance-support/"/>
+        <xhtml:link rel="alternate" hreflang="tr" href="https://turnaworks.com/tr-TR/hizmetler/bakim-destek/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://turnaworks.com/services/maintenance-support/"/>
+    </url>
 </urlset>

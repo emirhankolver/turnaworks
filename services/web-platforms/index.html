@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Platforms — TurnaWorks</title>
+    <meta name="description" content="Web platform development with Next.js, Node.js, and PostgreSQL: websites, admin panels, and business applications.">
+
+    <!-- Language alternates -->
+    <link rel="alternate" hreflang="en" href="https://turnaworks.com/services/web-platforms/"/>
+    <link rel="alternate" hreflang="tr" href="https://turnaworks.com/tr-TR/hizmetler/web-platformu/"/>
+    <link rel="alternate" hreflang="x-default" href="https://turnaworks.com/services/web-platforms/"/>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any"/>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"/>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+    <link rel="manifest" href="/site.webmanifest"/>
+    <meta name="theme-color" content="#000000"/>
+    <link rel="stylesheet" href="/theme.css"/>
+    <script src="/theme.js"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        white: 'rgb(var(--fg) / <alpha-value>)',
+                        black: 'rgb(var(--bg) / <alpha-value>)',
+                        accent: 'rgb(var(--accent) / <alpha-value>)',
+                    },
+                    textColor: {
+                        white: ({ opacityValue }) => `rgb(var(--fg) / calc(${opacityValue ?? 1} + var(--text-boost)))`,
+                    },
+                    fontFamily: {
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                        sans: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    animation: {
+                        'blink': 'blink 1s steps(2) infinite',
+                        'scroll-x': 'scrollX 40s linear infinite',
+                        'scroll-x-rev': 'scrollXRev 40s linear infinite',
+                        'fade-in': 'fadeIn 1.2s ease-out forwards',
+                    },
+                    keyframes: {
+                        blink: {
+                            '0%, 49%': { opacity: '1' },
+                            '50%, 100%': { opacity: '0' },
+                        },
+                        scrollX: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        scrollXRev: {
+                            '0%': { transform: 'translateX(-50%)' },
+                            '100%': { transform: 'translateX(0)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background: rgb(var(--bg)); color: rgb(var(--fg)); }
+
+        .noise {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 100;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        .grain-line {
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent 0,
+                transparent 2px,
+                rgb(var(--fg) / 0.02) 2px,
+                rgb(var(--fg) / 0.02) 3px
+            );
+        }
+
+        /* Underline hover effect */
+        .hover-underline {
+            position: relative;
+        }
+        .hover-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: currentColor;
+            transition: width 0.4s ease;
+        }
+        .hover-underline:hover::after {
+            width: 100%;
+        }
+
+        /* Service row hover */
+        .service-row {
+            position: relative;
+            overflow: hidden;
+            transition: padding 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+        .service-row .service-bg {
+            position: absolute;
+            inset: 0;
+            background: rgb(var(--fg));
+            color: rgb(var(--bg));
+            transform: translateY(101%);
+            transition: transform 0.6s cubic-bezier(0.7, 0, 0.3, 1);
+            z-index: 0;
+        }
+        .service-row:hover .service-bg {
+            transform: translateY(0);
+        }
+        .service-row:hover {
+            color: rgb(var(--bg));
+        }
+        .service-row:hover .service-meta {
+            color: rgb(var(--bg));
+        }
+        .service-row > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Scroll progress */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: rgb(var(--fg));
+            z-index: 60;
+            transition: width 0.1s linear;
+        }
+
+        ::selection { background: rgb(var(--fg)); color: rgb(var(--bg)); }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: rgb(var(--bg)); }
+        ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
+
+        /* Terminal cursor */
+        .cursor-block {
+            display: inline-block;
+            width: 0.6em;
+            height: 1em;
+            background: rgb(var(--fg));
+            vertical-align: middle;
+            margin-left: 4px;
+            animation: blink 1s steps(2) infinite;
+        }
+
+        /* Hero title: each line stays on one line, shrinking only as much as needed to avoid mid-word wrap */
+        .hero-title-container {
+            container-type: inline-size;
+        }
+        .hero-line {
+            display: block;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body class="font-mono antialiased">
+
+    <div class="noise"></div>
+    <div id="progress" class="progress-bar" style="width:0%"></div>
+
+    <!-- TOP TICKER -->
+    <div class="fixed top-0 left-0 right-0 z-50 bg-black border-b border-white/10 overflow-hidden">
+        <div class="flex animate-scroll-x-rev whitespace-nowrap py-1.5 text-[10px] uppercase tracking-[0.25em] text-white/40">
+            <div class="flex items-center gap-8 px-4">
+                <span>◆ TurnaWorks / v2026.09</span>
+                <span>◆ Bursa, Türkiye</span>
+                <span>◆ Mobile and Web Software Studio</span>
+                <span>◆ Now Accepting New Project Enquiries</span>
+                <span class="text-accent">● Status: Active</span>
+                <span>◆ support@turnaworks.com</span>
+            </div>
+            <div class="flex items-center gap-8 px-4" aria-hidden="true">
+                <span>◆ TurnaWorks / v2026.09</span>
+                <span>◆ Bursa, Türkiye</span>
+                <span>◆ Mobile and Web Software Studio</span>
+                <span>◆ Now Accepting New Project Enquiries</span>
+                <span class="text-accent">● Status: Active</span>
+                <span>◆ support@turnaworks.com</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <nav class="fixed top-[29px] left-0 right-0 z-50 border-b border-white/10 backdrop-blur-md bg-black/70">
+        <div class="max-w-[1440px] mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3">
+                <img src="/turnaworks-logo.svg" alt="TurnaWorks" class="h-8 w-8 rounded-md"/>
+                <div class="flex items-baseline gap-2">
+                    <span class="font-bold tracking-tight text-sm">turnaworks</span>
+                    <span class="lg:hidden xl:inline text-white/30 text-xs">/</span>
+                    <span class="lg:hidden xl:inline text-white/40 text-xs">studio</span>
+                </div>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-1 text-xs">
+                <a href="/#manifesto" class="px-2 xl:px-3 py-2 text-white/50 hover:text-white transition">/manifesto</a>
+                <a href="/#services" class="px-2 xl:px-3 py-2 text-white/50 hover:text-white transition">/services</a>
+                <a href="/#process" class="px-2 xl:px-3 py-2 text-white/50 hover:text-white transition">/process</a>
+                <a href="/#stack" class="px-2 xl:px-3 py-2 text-white/50 hover:text-white transition">/technology</a>
+                <a href="/jobs/" class="px-2 xl:px-3 py-2 text-white/50 hover:text-white transition">/jobs</a>
+                <a href="/#contact" class="px-2 xl:px-3 py-2 text-white/50 hover:text-white transition">/contact</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="/tr-TR/hizmetler/web-platformu/" hreflang="tr" class="hidden lg:inline-flex items-center gap-1.5 px-2 py-1 text-xs text-white/40 hover:text-white border border-white/10 hover:border-white/30 transition"><img src="https://hatscripts.github.io/circle-flags/flags/tr.svg" alt="" width="14" height="14" class="w-3.5 h-3.5"/><span lang="tr">Türkçe</span></a>
+                <a href="/#contact" class="hidden lg:inline-flex items-center gap-2 text-xs px-4 py-2 border border-white/20 hover:bg-white hover:text-black transition">
+                    <span class="w-1.5 h-1.5 bg-accent rounded-full"></span>
+                    start_project()
+                </a>
+
+                <button id="themeBtn" type="button" aria-label="Toggle theme" title="Toggle theme" class="inline-flex items-center justify-center w-7 h-7 text-xs text-white/40 hover:text-white border border-white/10 hover:border-white/30 transition">
+                    <i class="fa-solid fa-sun theme-icon-dark"></i>
+                    <i class="fa-solid fa-moon theme-icon-light"></i>
+                </button>
+
+                <button id="menuBtn" class="lg:hidden text-white text-lg">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-black px-6 py-4 text-xs">
+            <div class="flex flex-col gap-3">
+                <a href="/#manifesto" class="text-white/60">/manifesto</a>
+                <a href="/#services" class="text-white/60">/services</a>
+                <a href="/#process" class="text-white/60">/process</a>
+                <a href="/#stack" class="text-white/60">/technology</a>
+                <a href="/jobs/" class="text-white/60">/jobs</a>
+                <a href="/#contact" class="text-white/60">/contact</a>
+                <a href="/tr-TR/hizmetler/web-platformu/" hreflang="tr" class="inline-flex items-center gap-2 text-white/60"><img src="https://hatscripts.github.io/circle-flags/flags/tr.svg" alt="" width="14" height="14" class="w-3.5 h-3.5"/><span lang="tr">Türkçe</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SERVICE -->
+    <main class="relative pt-40 md:pt-48 pb-16">
+        <div class="absolute inset-0 grain-line pointer-events-none"></div>
+
+        <div class="relative max-w-[1440px] mx-auto px-6">
+            <div class="mb-16 md:mb-24">
+                <div class="text-xs text-white/40 mb-6 flex items-center gap-3">
+                    <span class="text-white">➜</span>
+                    <span>~ $</span>
+                    <span class="text-white/60">cat ./services/web-platforms</span>
+                </div>
+                <h1 class="text-3xl md:text-6xl font-bold tracking-tighter leading-tight mb-8">Web Platforms</h1>
+                <p class="text-white/60 text-sm md:text-base leading-relaxed max-w-2xl">We build fast, secure, and maintainable web platforms, from corporate websites to complex business applications.</p>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-10 py-16 border-t border-white/10">
+                <div class="md:col-span-3 text-xs text-white/40">/02</div>
+                <div class="md:col-span-9 grid md:grid-cols-2 gap-12 text-sm text-white/70 leading-relaxed">
+                    <div>
+                        <h2 class="text-xs text-white/40 mb-6">// what we deliver</h2>
+                        <ul class="space-y-4">
+                            <li class="flex gap-3"><span class="text-white/30">—</span><span>Corporate websites and web applications</span></li>
+                            <li class="flex gap-3"><span class="text-white/30">—</span><span>Admin panels and customer portals</span></li>
+                            <li class="flex gap-3"><span class="text-white/30">—</span><span>API and backend development</span></li>
+                            <li class="flex gap-3"><span class="text-white/30">—</span><span>Integration with payment systems and third-party services</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2 class="text-xs text-white/40 mb-6">// how we work</h2>
+                        <ul class="space-y-4">
+                            <li class="flex gap-3"><span class="text-white/30">—</span><span>We plan the data model and architecture before writing code</span></li>
+                            <li class="flex gap-3"><span class="text-white/30">—</span><span>We design for every screen size, from mobile to desktop</span></li>
+                            <li class="flex gap-3"><span class="text-white/30">—</span><span>We treat speed, accessibility, and search engine visibility as part of the work</span></li>
+                            <li class="flex gap-3"><span class="text-white/30">—</span><span>We document the code so that it remains maintainable over the long term</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-6 md:gap-10 py-12 border-t border-white/10">
+                <h2 class="md:col-span-3 text-xs text-white/40">// technologies and tools</h2>
+                <div class="md:col-span-9 flex flex-wrap gap-2 text-xs text-white/70">
+                        <span class="border border-white/10 px-3 py-2">Next.js</span>
+                        <span class="border border-white/10 px-3 py-2">React</span>
+                        <span class="border border-white/10 px-3 py-2">Vue / Nuxt</span>
+                        <span class="border border-white/10 px-3 py-2">Node.js</span>
+                        <span class="border border-white/10 px-3 py-2">PostgreSQL</span>
+                        <span class="border border-white/10 px-3 py-2">Tailwind</span>
+                </div>
+            </div>
+
+            <div class="my-8 p-8 md:p-12 border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-3">Let us discuss your project.</h2>
+                    <p class="text-white/50 text-sm leading-relaxed max-w-xl">Share your requirements by email and we will respond within 24 hours. The initial consultation is free of charge.</p>
+                </div>
+                <a href="mailto:support@turnaworks.com?subject=Project%20enquiry%3A%20Web%20Platforms" class="self-start md:self-auto shrink-0 inline-flex items-center gap-3 bg-white text-black px-5 py-3.5 text-xs font-bold uppercase tracking-wider hover:bg-white/80 transition">
+                    <i class="fa-regular fa-envelope text-[10px]"></i>
+                    get_quote()
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-6 md:gap-10 py-12">
+                <h2 class="md:col-span-3 text-xs text-white/40 md:pt-6">// other services</h2>
+                <div class="md:col-span-9 divide-y divide-white/10 border-y border-white/10">
+                    <a href="/services/mobile-applications/" class="group flex items-center justify-between gap-4 py-5 text-white/70 hover:text-white transition">
+                        <span><span class="text-xs text-white/40 mr-4">/01</span>Mobile Applications</span>
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition"></i>
+                    </a>
+                    <a href="/services/ui-ux-design/" class="group flex items-center justify-between gap-4 py-5 text-white/70 hover:text-white transition">
+                        <span><span class="text-xs text-white/40 mr-4">/03</span>UI / UX Design</span>
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition"></i>
+                    </a>
+                    <a href="/services/cloud-devops/" class="group flex items-center justify-between gap-4 py-5 text-white/70 hover:text-white transition">
+                        <span><span class="text-xs text-white/40 mr-4">/04</span>Cloud &amp; DevOps</span>
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition"></i>
+                    </a>
+                    <a href="/services/maintenance-support/" class="group flex items-center justify-between gap-4 py-5 text-white/70 hover:text-white transition">
+                        <span><span class="text-xs text-white/40 mr-4">/05</span>Maintenance and Support</span>
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition"></i>
+                    </a>
+                </div>
+            </div>
+
+            <a href="/#services" class="hover-underline text-xs text-white/50 hover:text-white transition">← all services</a>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 py-10">
+        <div class="max-w-[1440px] mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs">
+                <div class="flex items-center gap-3">
+                    <img src="/turnaworks-logo.svg" alt="TurnaWorks" class="h-7 w-7 rounded-md"/>
+                    <span class="font-bold">turnaworks</span>
+                    <span class="text-white/30">© 2026 TurnaWorks Software Ltd. Co. — all rights reserved</span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-white/40">
+                    <a href="/#manifesto" class="hover:text-white transition">/manifesto</a>
+                    <a href="/#services" class="hover:text-white transition">/services</a>
+                    <a href="/#process" class="hover:text-white transition">/process</a>
+                    <a href="/#stack" class="hover:text-white transition">/technology</a>
+                    <a href="/jobs/" class="hover:text-white transition">/jobs</a>
+                    <a href="/tr-TR/hizmetler/web-platformu/" hreflang="tr" class="hover:text-white transition" lang="tr">türkçe</a>
+                </div>
+
+                <div class="flex items-center gap-2 text-white/40 shrink-0 whitespace-nowrap">
+                    <span class="w-1.5 h-1.5 bg-accent rounded-full animate-pulse"></span>
+                    <span>build: stable · bursa/tr</span>
+                    <img src="https://hatscripts.github.io/circle-flags/flags/tr.svg" alt="Türkiye" width="14" height="14" class="w-3.5 h-3.5"/>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        // Scroll progress
+        const progress = document.getElementById('progress');
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement.scrollHeight - window.innerHeight;
+            const p = (window.scrollY / h) * 100;
+            progress.style.width = p + '%';
+        }, { passive: true });
+    </script>
+</body>
+</html>
