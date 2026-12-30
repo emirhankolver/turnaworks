@@ -12,10 +12,11 @@ TurnaWorks is a software company specialized in developing modern mobile applica
 
 ## Services
 
-- **Mobile App Development**: Native and cross-platform mobile applications for iOS and Android using Swift, Kotlin, and Flutter.
-- **Web App Development**: Responsive, fast, and user-friendly web applications with modern web technologies.
-- **UI/UX Design**: Aesthetic and functional interface designs focused on user experience.
-- **API & Backend**: Scalable, secure, and high-performance backend infrastructure and API solutions.
+- [Mobile Applications](https://turnaworks.com/services/mobile-applications/): We design and develop mobile applications for iOS and Android, from the first idea to the store release.
+- [Web Platforms](https://turnaworks.com/services/web-platforms/): We build fast, secure, and maintainable web platforms, from corporate websites to complex business applications.
+- [UI / UX Design](https://turnaworks.com/services/ui-ux-design/): We design interfaces that are clear, consistent, and easy to use, and we base our decisions on user behaviour.
+- [Cloud & DevOps](https://turnaworks.com/services/cloud-devops/): We set up the infrastructure that allows your product to run reliably and to be released with confidence.
+- [Maintenance and Support](https://turnaworks.com/services/maintenance-support/): We keep your product up to date, secure, and stable after launch, and we continue to improve it.
 
 ## Contact
 
